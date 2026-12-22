@@ -9,6 +9,8 @@ function appendDigit(digit) {
     current = "";
     justCalculated = false;
   }
+  if (digit === "." && current.includes(".")) return;
+  if (digit === "0" && current === "") return;
   current += digit;
   display.value = current;
 }

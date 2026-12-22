@@ -2,8 +2,13 @@ const display = document.getElementById("display");
 let current = "";
 let previous = "";
 let operator = "";
+let justCalculated = false;
 
 function appendDigit(digit) {
+   if (justCalculated) {
+    current = "";
+    justCalculated = false;
+  }
   current += digit;
   display.value = current;
 }
@@ -18,6 +23,7 @@ function chooseOperator(nextOperator) {
   previous = current;
   current = "";
   operator = nextOperator;
+  justCalculated = false;
 }
 
 document.querySelectorAll("[data-operator]").forEach((button) => {
@@ -39,6 +45,7 @@ function calculate() {
   current = String(result);
   previous = "";
   operator = "";
+  justCalculated = true;
   display.value = current;
 }
 

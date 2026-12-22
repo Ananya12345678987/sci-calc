@@ -53,3 +53,13 @@ function calculate() {
 }
 
 document.getElementById("equals").addEventListener("click", calculate);
+
+function clearAll() {
+  current = "";
+  previous = "";
+  operator = "";
+  justCalculated = false;
+  display.value = "0";
+}
+
+document.getElementById("clear").addEventListener("click", clearAll);

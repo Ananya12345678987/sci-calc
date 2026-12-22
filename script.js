@@ -18,6 +18,9 @@ document.querySelectorAll("[data-digit]").forEach((button) => {
 });
 
 function chooseOperator(nextOperator) {
+    if (current === "") return;
+
+  calculate();
   if (current === "") return;
 
   previous = current;

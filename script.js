@@ -23,3 +23,23 @@ function chooseOperator(nextOperator) {
 document.querySelectorAll("[data-operator]").forEach((button) => {
   button.addEventListener("click", () => chooseOperator(button.dataset.operator));
 });
+
+function calculate() {
+  if (previous === "" || current === "") return;
+
+  const a = Number(previous);
+  const b = Number(current);
+  let result;
+
+  if (operator === "+") result = a + b;
+  if (operator === "-") result = a - b;
+  if (operator === "*") result = a * b;
+  if (operator === "/") result = a / b;
+
+  current = String(result);
+  previous = "";
+  operator = "";
+  display.value = current;
+}
+
+document.getElementById("equals").addEventListener("click", calculate);

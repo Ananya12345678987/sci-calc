@@ -40,13 +40,13 @@ function calculate() {
   if (operator === "+") result = a + b;
   if (operator === "-") result = a - b;
   if (operator === "*") result = a * b;
-  if (operator === "/") result = a / b;
+  if (operator === "/") result = b === 0 ? "Error" : a / b;
 
-  current = String(result);
+  current = result === "Error" ? "Error" : result.toString();
   previous = "";
   operator = "";
   justCalculated = true;
-  display.value = current;
+  display.value = result;
 }
 
 document.getElementById("equals").addEventListener("click", calculate);

@@ -46,6 +46,7 @@ function calculate() {
   if (operator === "-") result = a - b;
   if (operator === "*") result = a * b;
   if (operator === "/") result = b === 0 ? "Error" : a / b;
+  if (result !=="Error") result = Number(result.toPrecision(12));
 
   current = result === "Error" ? "Error" : result.toString();
   previous = "";

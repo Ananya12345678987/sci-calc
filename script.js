@@ -105,7 +105,9 @@ function applyFunction(name) {
   if (name === "factorial") result = factorial(x);
   if (name === "sin") result = Number(Math.sin(toRadians(x)).toFixed(12));
   if (name === "cos") result = Number(Math.cos(toRadians(x)).toFixed(12));
-
+  if (name === "tan") {
+    result = Math.abs(x % 180) === 90 ? NaN : Number(Math.tan(toRadians(x)).toFixed(12));
+  }
 
 
   if (result === undefined) return;

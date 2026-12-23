@@ -16,7 +16,7 @@ body {
 .calculator {
   width: 360px;
   padding: 24px 20px;
-  background: linear-gradient(#3a3f47, #1f2228);
+  background: linear-gradient(#f6d5dc, #dfa7b4);
   border-radius: 20px 20px 44px 44px;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
 }
@@ -85,4 +85,12 @@ button {
 button:active {
   transform: translateY(3px);
   box-shadow: 0 1px 0 #0e0f12;
+}
+
+.brand {
+  margin-bottom: 12px;
+  color: #5c2e3a;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 2px;
 }

@@ -78,6 +78,13 @@ function factorial(n) {
 }
 
 function applyFunction(name) {
+    if (name === "pi") {
+    current = String(Math.PI);
+    display.value = current;
+    justCalculated = true;
+    return;
+  }
+
   if (current === "") return;
 
   const x = Number(current);

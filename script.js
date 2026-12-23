@@ -77,7 +77,10 @@ function applyFunction(name) {
   if (name === "cube") result = x * x * x;
   if (name === "sqrt") result = Math.sqrt(x);
   if (name === "cbrt") result = Math.cbrt(x);
-    if (name === "reciprocal") result = 1 / x;
+  if (name === "reciprocal") result = 1 / x;
+  if (name === "reciprocal") result = 1 / x;   // already there
+  if (name === "log") result = Math.log10(x);
+
   if (result === undefined) return;
 
     if (!Number.isFinite(result)) {

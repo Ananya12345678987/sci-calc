@@ -104,6 +104,10 @@ function applyFunction(name) {
   if (name === "ln") result = Math.log(x);
   if (name === "factorial") result = factorial(x);
   if (name === "sin") result = Number(Math.sin(toRadians(x)).toFixed(12));
+  if (name === "cos") result = Number(Math.cos(toRadians(x)).toFixed(12));
+
+
+
   if (result === undefined) return;
 
     if (!Number.isFinite(result)) {

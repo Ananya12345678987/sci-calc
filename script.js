@@ -82,8 +82,8 @@ function toRadians(degrees) {
 }
 
 function applyFunction(name) {
-    if (name === "pi") {
-    current = String(Math.PI);
+     if (name === "pi" || name === "e") {
+    current = String(name === "pi" ? Math.PI : Math.E); 
     display.value = current;
     justCalculated = true;
     return;

@@ -67,6 +67,16 @@ function clearAll() {
 
 document.getElementById("clear").addEventListener("click", clearAll);
 
+function factorial(n) {
+  if (n < 0 || !Number.isInteger(n)) return NaN;
+
+  let total = 1;
+  for (let i = 2; i <= n && total !== Infinity; i++) {
+    total *= i;
+  }
+  return total;
+}
+
 function applyFunction(name) {
   if (current === "") return;
 
@@ -81,7 +91,7 @@ function applyFunction(name) {
   if (name === "reciprocal") result = 1 / x;   // already there
   if (name === "log") result = Math.log10(x);
   if (name === "ln") result = Math.log(x);
-
+  if (name === "factorial") result = factorial(x);
 
   if (result === undefined) return;
 

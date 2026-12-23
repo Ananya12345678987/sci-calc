@@ -77,6 +77,10 @@ function factorial(n) {
   return total;
 }
 
+function toRadians(degrees) {
+  return (degrees * Math.PI) / 180;
+}
+
 function applyFunction(name) {
     if (name === "pi") {
     current = String(Math.PI);
@@ -99,7 +103,7 @@ function applyFunction(name) {
   if (name === "log") result = Math.log10(x);
   if (name === "ln") result = Math.log(x);
   if (name === "factorial") result = factorial(x);
-
+  if (name === "sin") result = Number(Math.sin(toRadians(x)).toFixed(12));
   if (result === undefined) return;
 
     if (!Number.isFinite(result)) {

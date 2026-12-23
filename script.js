@@ -66,3 +66,22 @@ function clearAll() {
 }
 
 document.getElementById("clear").addEventListener("click", clearAll);
+
+function applyFunction(name) {
+  if (current === "") return;
+
+  const x = Number(current);
+  let result;
+
+  if (name === "square") result = x * x;
+
+  if (result === undefined) return;
+
+  current = String(Number(result.toPrecision(12)));
+  display.value = current;
+  justCalculated = true;
+}
+
+document.querySelectorAll("[data-fn]").forEach((button) => {
+  button.addEventListener("click", () => applyFunction(button.dataset.fn));
+});

@@ -94,3 +94,16 @@ button:active {
   font-weight: bold;
   letter-spacing: 2px;
 }
+.functions {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.functions button {
+  height: 32px;
+  font-size: 13px;
+  background: #7a3e4d;
+  color: #fff;
+}

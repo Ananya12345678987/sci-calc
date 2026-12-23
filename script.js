@@ -80,6 +80,8 @@ function applyFunction(name) {
   if (name === "reciprocal") result = 1 / x;
   if (name === "reciprocal") result = 1 / x;   // already there
   if (name === "log") result = Math.log10(x);
+  if (name === "ln") result = Math.log(x);
+
 
   if (result === undefined) return;
 

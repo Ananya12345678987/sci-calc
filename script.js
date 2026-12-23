@@ -74,7 +74,7 @@ function applyFunction(name) {
   let result;
 
   if (name === "square") result = x * x;
-
+  if (name === "cube") result = x * x * x;
   if (result === undefined) return;
 
   current = String(Number(result.toPrecision(12)));

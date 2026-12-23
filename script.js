@@ -75,8 +75,15 @@ function applyFunction(name) {
 
   if (name === "square") result = x * x;
   if (name === "cube") result = x * x * x;
+  if (name === "sqrt") result = Math.sqrt(x);
   if (result === undefined) return;
 
+    if (!Number.isFinite(result)) {
+    current = "";
+    display.value = "Error";
+    justCalculated = true;
+    return;
+  }
   current = String(Number(result.toPrecision(12)));
   display.value = current;
   justCalculated = true;

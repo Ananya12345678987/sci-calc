@@ -108,6 +108,7 @@ function applyFunction(name) {
   if (name === "tan") {
     result = Math.abs(x % 180) === 90 ? NaN : Number(Math.tan(toRadians(x)).toFixed(12));
   }
+  if (name === "percent") result = x / 100;
 
 
   if (result === undefined) return;

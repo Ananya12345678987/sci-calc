@@ -155,4 +155,12 @@ document.addEventListener("keydown", (event) => {
 
   if (/^[0-9.]$/.test(key)) appendDigit(key);
   if (["+", "-", "*", "/", "^"].includes(key)) chooseOperator(key);
+    if (key === "Enter" || key === "=") {
+    event.preventDefault();
+    pressEquals();
+  }
+  if (key === "Backspace") deleteLast();
+  if (key === "Escape") clearAll();
+  if (key === "(") openBracket();
+  if (key === ")") closeBracket();
 });

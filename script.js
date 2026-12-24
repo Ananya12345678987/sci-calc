@@ -96,6 +96,12 @@ function applyFunction(name) {
     display.value = current;
     return;
   }
+
+    if (name === "power") {
+    chooseOperator("^");
+    return;
+  }
+
   const x = Number(current);
   let result;
 
@@ -114,7 +120,7 @@ function applyFunction(name) {
     result = Math.abs(x % 180) === 90 ? NaN : Number(Math.tan(toRadians(x)).toFixed(12));
   }
   if (name === "percent") result = x / 100;
-
+  if (operator === "^") result = Number.isFinite(a ** b) ? a ** b : "Error";
 
   if (result === undefined) return;
 

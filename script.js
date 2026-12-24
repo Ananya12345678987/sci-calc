@@ -147,3 +147,12 @@ function deleteLast() {
 }
 
 document.getElementById("delete").addEventListener("click", deleteLast);
+
+document.addEventListener("keydown", (event) => {
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+  const key = event.key;
+
+  if (/^[0-9.]$/.test(key)) appendDigit(key);
+  if (["+", "-", "*", "/", "^"].includes(key)) chooseOperator(key);
+});

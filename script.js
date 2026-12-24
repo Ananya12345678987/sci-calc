@@ -19,12 +19,34 @@ document.querySelectorAll("[data-digit]").forEach((button) => {
   button.addEventListener("click", () => appendDigit(button.dataset.digit));
 });
 
+const priority = { "+": 1, "-": 1, "*": 2, "/": 2, "^": 3 };
+
+function solvePending(level) {
+  while (true) {
+    if (previous === "") {
+      const top = stack[stack.length - 1];
+      if (!top || top.bracket || priority[top.operator] < level) return;
+      stack.pop();
+      previous = top.previous;
+      operator = top.operator;
+    }
+    if (priority[operator] < level) return;
+
+    calculate();
+    if (current === "") {
+      stack = [];
+      return;
+    }
+  }
+}
+
 function chooseOperator(nextOperator) {
     if (current === "") return;
 
-  calculate();
+    solvePending(priority[nextOperator]);
   if (current === "") return;
 
+  if (previous !== "") stack.push({ previous, operator, bracket: true });
   previous = current;
   current = "";
   operator = nextOperator;

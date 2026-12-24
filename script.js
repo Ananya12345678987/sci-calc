@@ -91,6 +91,11 @@ function applyFunction(name) {
 
   if (current === "") return;
 
+    if (name === "sign") {
+    current = current.startsWith("-") ? current.slice(1) : "-" + current;
+    display.value = current;
+    return;
+  }
   const x = Number(current);
   let result;
 

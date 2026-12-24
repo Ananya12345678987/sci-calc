@@ -138,3 +138,12 @@ function applyFunction(name) {
 document.querySelectorAll("[data-fn]").forEach((button) => {
   button.addEventListener("click", () => applyFunction(button.dataset.fn));
 });
+
+function deleteLast() {
+  if (justCalculated) return;
+
+  current = current.slice(0, -1);
+  display.value = current || "0";
+}
+
+document.getElementById("delete").addEventListener("click", deleteLast);

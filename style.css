@@ -53,7 +53,8 @@ button {
   cursor: pointer;
 }
 
-#clear { grid-row: 1; grid-column: 4 / 6; }
+#delete { grid-row: 1; grid-column: 4; background: #e8702a; color: #fff; }
+#clear { grid-row: 1; grid-column: 5; }
 [data-operator="*"] { grid-row: 2; grid-column: 4; }
 [data-operator="/"] { grid-row: 2; grid-column: 5; }
 [data-operator="+"] { grid-row: 3; grid-column: 4; }
